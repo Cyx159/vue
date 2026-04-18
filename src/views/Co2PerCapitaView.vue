@@ -80,7 +80,9 @@
               <div ref="barChartEl" class="chart-panel"></div>
             </div>
             <div class="card chart-card">
-              <div class="card-title"><span>TOP6 国家排放占比</span></div>
+              <div class="card-title">
+                <span>TOP6人均CO₂排放 国家排放占比</span>
+              </div>
               <div ref="pieChartEl" class="chart-panel"></div>
             </div>
           </div>
