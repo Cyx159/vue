@@ -1,12 +1,16 @@
 <template>
   <div class="home">
     <div class="bg-grid" aria-hidden="true"></div>
+    <div class="bg-particles" aria-hidden="true"></div>
     <div class="bg-orb bg-orb--left" aria-hidden="true"></div>
     <div class="bg-orb bg-orb--right" aria-hidden="true"></div>
 
     <header class="hero">
       <p class="eyebrow">Climate Intelligence Platform</p>
-      <h1>碳排放与气候数据可视化中心</h1>
+      <h1 class="hero-title">
+        <span>碳排放与气候</span>
+        <span>数据可视化中心</span>
+      </h1>
       <p class="hero-desc">
         聚合人均碳排放、温度异常与全球监测大屏，快速进入关键视角，观察能源转型与气候变化的联动趋势。
       </p>
@@ -54,6 +58,7 @@ import { RouterLink } from 'vue-router'
   --text-main: #e9f7ff;
   --text-soft: #9fbbcb;
   --accent: #56c2ff;
+  --accent-2: #7dffd3;
 
   position: relative;
   isolation: isolate;
@@ -81,6 +86,20 @@ import { RouterLink } from 'vue-router'
   background-size: 36px 36px;
   mask-image: radial-gradient(circle at 50% 48%, black 30%, transparent 82%);
   z-index: -3;
+}
+
+.bg-particles {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  opacity: 0.55;
+  background-image:
+    radial-gradient(circle at 12% 28%, rgba(104, 216, 255, 0.7) 1px, transparent 2px),
+    radial-gradient(circle at 70% 22%, rgba(125, 255, 211, 0.7) 1px, transparent 2px),
+    radial-gradient(circle at 35% 72%, rgba(104, 216, 255, 0.6) 1px, transparent 2px),
+    radial-gradient(circle at 82% 64%, rgba(125, 255, 211, 0.65) 1px, transparent 2px),
+    radial-gradient(circle at 52% 46%, rgba(171, 233, 255, 0.6) 1px, transparent 2px);
+  animation: particlesDrift 18s linear infinite;
 }
 
 .bg-orb {
@@ -132,6 +151,20 @@ import { RouterLink } from 'vue-router'
   letter-spacing: 0.03em;
 }
 
+.hero-title {
+  display: grid;
+  gap: 4px;
+}
+
+.hero-title span {
+  display: block;
+}
+
+.hero-title span:last-child {
+  color: #d8f4ff;
+  text-shadow: 0 0 18px rgba(86, 194, 255, 0.25);
+}
+
 .hero-desc {
   margin: 0;
   font-size: clamp(0.98rem, 1.3vw, 1.1rem);
@@ -145,10 +178,10 @@ import { RouterLink } from 'vue-router'
   grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: clamp(14px, 2vw, 22px);
   width: min(1200px, 100%);
-  animation: riseIn 0.9s ease-out 0.1s both;
 }
 
 .card {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -162,21 +195,42 @@ import { RouterLink } from 'vue-router'
   border-radius: 20px;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09), 0 20px 60px rgba(0, 0, 0, 0.35);
   backdrop-filter: blur(5px);
+  overflow: hidden;
+  opacity: 0;
+  animation: cardEnter 0.75s cubic-bezier(0.2, 0.9, 0.2, 1) forwards;
   transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  width: 160%;
+  height: 2px;
+  top: 0;
+  left: -170%;
+  background: linear-gradient(90deg, transparent, var(--accent), var(--accent-2), transparent);
+  opacity: 0.75;
+}
+
+.card:hover::before {
+  animation: scanLine 1.3s ease-out;
 }
 
 .card:nth-child(1) {
   grid-column: 1 / span 4;
+  animation-delay: 0.12s;
 }
 
 .card:nth-child(2) {
   grid-column: 5 / span 4;
+  animation-delay: 0.24s;
 }
 
 .card-main {
   grid-column: 9 / span 4;
   background: linear-gradient(165deg, var(--panel-strong), rgba(7, 18, 31, 0.95));
   min-height: 320px;
+  animation-delay: 0.36s;
 }
 
 .card:hover {
@@ -243,6 +297,37 @@ import { RouterLink } from 'vue-router'
   }
 }
 
+@keyframes scanLine {
+  from {
+    left: -170%;
+  }
+  to {
+    left: 130%;
+  }
+}
+
+@keyframes particlesDrift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-10px, 8px, 0);
+  }
+}
+
+@keyframes cardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.985);
+    filter: blur(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
 @media (max-width: 980px) {
   .cards {
     grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -267,6 +352,10 @@ import { RouterLink } from 'vue-router'
 
   .hero h1 {
     font-size: clamp(1.6rem, 8vw, 2.2rem);
+  }
+
+  .hero-title {
+    gap: 2px;
   }
 
   .cards {
