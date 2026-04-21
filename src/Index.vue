@@ -28,7 +28,8 @@
         </div>
         <div class="source-info">
           <span
-            >数据来源：地图 {{ mapYear }} / 发电 {{ generationYear }} (合成数据，灵感来自 Ember & OWID)</span
+            >数据来源：地图 {{ mapYear }} / 发电
+            {{ generationYear }} (合成数据，灵感来自 Ember & OWID)</span
           >
         </div>
       </div>
@@ -58,7 +59,10 @@
       </div>
 
       <div class="bottom-charts">
-        <div ref="generationSection" class="chart-wrapper chart-wrapper--with-timeline">
+        <div
+          ref="generationSection"
+          class="chart-wrapper chart-wrapper--with-timeline"
+        >
           <div ref="generationChart" class="chart chart--bottom"></div>
           <div class="timeline-control">
             <button
@@ -122,7 +126,9 @@ let generationPlayInterval = null;
 
 const getSafeMapValue = (params) => {
   const rawValue = params?.data?.value ?? params?.value;
-  const value = Array.isArray(rawValue) ? rawValue[2] ?? rawValue[0] : rawValue;
+  const value = Array.isArray(rawValue)
+    ? (rawValue[2] ?? rawValue[0])
+    : rawValue;
   const numberValue = Number(value);
   return Number.isFinite(numberValue) ? numberValue : 0;
 };

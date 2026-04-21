@@ -1,26 +1,36 @@
 <template>
   <div class="home">
-    <header class="home-header">
-      <h1>碳排放与气候数据可视化</h1>
-      <p>选择下方入口进入对应分析页面；全球监测大屏为此前搭建的交互式总览。</p>
+    <div class="bg-grid" aria-hidden="true"></div>
+    <div class="bg-orb bg-orb--left" aria-hidden="true"></div>
+    <div class="bg-orb bg-orb--right" aria-hidden="true"></div>
+
+    <header class="hero">
+      <p class="eyebrow">Climate Intelligence Platform</p>
+      <h1>碳排放与气候数据可视化中心</h1>
+      <p class="hero-desc">
+        聚合人均碳排放、温度异常与全球监测大屏，快速进入关键视角，观察能源转型与气候变化的联动趋势。
+      </p>
     </header>
 
     <nav class="cards" aria-label="页面导航">
       <RouterLink class="card" to="/co2-per-capita">
+        <span class="card-tag">CO2</span>
         <h2>人均 CO₂ 排放分析</h2>
-        <p>基于本地 CSV：全球趋势、重点国家对比与占比（ECharts）。</p>
-        <span class="cta">进入 →</span>
+        <p>按国家对比排放变化、结构差异与长期趋势。</p>
+        <span class="cta">进入分析 →</span>
       </RouterLink>
 
       <RouterLink class="card" to="/temperature">
+        <span class="card-tag">TEMP</span>
         <h2>全球气温异常</h2>
-        <p>基于 OWID 气温异常序列，查看全球平均及不确定区间。</p>
-        <span class="cta">进入 →</span>
+        <p>查看全球平均温度异常及其不确定区间变化。</p>
+        <span class="cta">进入分析 →</span>
       </RouterLink>
 
-      <RouterLink class="card card-accent" to="/monitor">
+      <RouterLink class="card card-main" to="/monitor">
+        <span class="card-tag">LIVE</span>
         <h2>全球碳中和与新能源监测大屏</h2>
-        <p>地图、发电量构成、区域 CO₂ 趋势与时间轴（此前对话中完善的页面）。</p>
+        <p>以地图、发电结构和时间轴构建动态总览，面向演示与监测场景。</p>
         <span class="cta">进入监测大屏 →</span>
       </RouterLink>
     </nav>
@@ -32,86 +42,242 @@ import { RouterLink } from 'vue-router'
 </script>
 
 <style scoped>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap');
+
 .home {
+  --bg-0: #07131d;
+  --bg-1: #03080d;
+  --panel: rgba(8, 22, 36, 0.78);
+  --panel-strong: rgba(9, 28, 46, 0.9);
+  --line: rgba(86, 194, 255, 0.25);
+  --line-strong: rgba(86, 194, 255, 0.6);
+  --text-main: #e9f7ff;
+  --text-soft: #9fbbcb;
+  --accent: #56c2ff;
+
+  position: relative;
+  isolation: isolate;
   min-height: 100vh;
-  padding: clamp(24px, 4vw, 48px);
-  background: radial-gradient(circle at top, rgba(79, 209, 255, 0.12), transparent 28%),
-    linear-gradient(180deg, #061125 0%, #02070f 100%);
-  color: #e7f1ff;
-  font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  padding: clamp(24px, 5vw, 64px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(22px, 4vh, 42px);
+  background:
+    radial-gradient(circle at 20% 10%, rgba(46, 178, 255, 0.14), transparent 36%),
+    radial-gradient(circle at 82% 88%, rgba(83, 255, 206, 0.12), transparent 34%),
+    linear-gradient(160deg, var(--bg-0) 0%, var(--bg-1) 70%);
+  color: var(--text-main);
+  font-family: 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+  overflow: hidden;
 }
 
-.home-header {
-  max-width: 720px;
-  margin-bottom: 40px;
+.bg-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 36px 36px;
+  mask-image: radial-gradient(circle at 50% 48%, black 30%, transparent 82%);
+  z-index: -3;
 }
 
-.home-header h1 {
+.bg-orb {
+  position: absolute;
+  width: 380px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  filter: blur(70px);
+  z-index: -2;
+  animation: orbFloat 8s ease-in-out infinite;
+}
+
+.bg-orb--left {
+  left: -120px;
+  top: -140px;
+  background: rgba(80, 182, 255, 0.28);
+}
+
+.bg-orb--right {
+  right: -130px;
+  bottom: -160px;
+  background: rgba(80, 255, 214, 0.2);
+  animation-delay: -3s;
+}
+
+.hero {
+  max-width: 780px;
+  animation: riseIn 0.7s ease-out both;
+}
+
+.eyebrow {
   margin: 0 0 12px;
-  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  display: inline-block;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(0, 0, 0, 0.2);
+  color: #bde9ff;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.75rem;
+}
+
+.hero h1 {
+  margin: 0 0 14px;
+  font-size: clamp(2rem, 4.4vw, 3.5rem);
+  line-height: 1.15;
   letter-spacing: 0.03em;
 }
 
-.home-header p {
+.hero-desc {
   margin: 0;
-  color: #a3b7d3;
-  line-height: 1.65;
+  font-size: clamp(0.98rem, 1.3vw, 1.1rem);
+  color: var(--text-soft);
+  line-height: 1.7;
+  max-width: 70ch;
 }
 
 .cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 24px;
-  max-width: 1100px;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(14px, 2vw, 22px);
+  width: min(1200px, 100%);
+  animation: riseIn 0.9s ease-out 0.1s both;
 }
 
 .card {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 12px;
-  padding: 28px 24px;
+  gap: 10px;
+  padding: clamp(18px, 2.2vw, 28px);
+  min-height: 230px;
   text-decoration: none;
   color: inherit;
-  background: rgba(15, 28, 53, 0.94);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: linear-gradient(165deg, var(--panel), rgba(5, 13, 22, 0.86));
+  border: 1px solid var(--line);
   border-radius: 20px;
-  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.25);
-  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09), 0 20px 60px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(5px);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:nth-child(1) {
+  grid-column: 1 / span 4;
+}
+
+.card:nth-child(2) {
+  grid-column: 5 / span 4;
+}
+
+.card-main {
+  grid-column: 9 / span 4;
+  background: linear-gradient(165deg, var(--panel-strong), rgba(7, 18, 31, 0.95));
+  min-height: 320px;
 }
 
 .card:hover {
-  transform: translateY(-4px);
-  border-color: rgba(79, 209, 255, 0.35);
-  box-shadow: 0 28px 90px rgba(0, 0, 0, 0.35);
+  transform: translateY(-6px);
+  border-color: var(--line-strong);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 26px 80px rgba(0, 0, 0, 0.42);
 }
 
-.card-accent {
-  border-color: rgba(124, 58, 237, 0.35);
-  background: linear-gradient(145deg, rgba(20, 36, 68, 0.98), rgba(15, 28, 53, 0.94));
+.card-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 54px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(86, 194, 255, 0.16);
+  border: 1px solid rgba(86, 194, 255, 0.5);
+  color: #b4ebff;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
 }
 
 .card h2 {
   margin: 0;
-  font-size: 1.25rem;
-  color: #fff;
+  font-size: clamp(1.08rem, 1.35vw, 1.35rem);
+  line-height: 1.45;
+  color: #f6fbff;
 }
 
 .card p {
   margin: 0;
   flex: 1;
   font-size: 0.95rem;
-  color: #a3b7d3;
+  color: var(--text-soft);
   line-height: 1.6;
 }
 
 .cta {
-  font-weight: 600;
-  font-size: 0.95rem;
-  color: #4fd1ff;
+  margin-top: 2px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.02em;
 }
 
-.card-accent .cta {
-  color: #c4b5fd;
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes orbFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(16px);
+  }
+}
+
+@media (max-width: 980px) {
+  .cards {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .card:nth-child(1),
+  .card:nth-child(2),
+  .card-main {
+    grid-column: span 3;
+  }
+
+  .card-main {
+    min-height: 260px;
+  }
+}
+
+@media (max-width: 680px) {
+  .home {
+    justify-content: flex-start;
+    padding-top: 22px;
+  }
+
+  .hero h1 {
+    font-size: clamp(1.6rem, 8vw, 2.2rem);
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .card:nth-child(1),
+  .card:nth-child(2),
+  .card-main {
+    grid-column: auto;
+    min-height: 200px;
+  }
 }
 </style>
