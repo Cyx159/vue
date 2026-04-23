@@ -37,6 +37,13 @@
         <p>以地图、发电结构和时间轴构建动态总览，面向演示与监测场景。</p>
         <span class="cta">进入监测大屏 →</span>
       </RouterLink>
+
+      <RouterLink class="card" to="/weather-ai">
+        <span class="card-tag">AI</span>
+        <h2>城市天气预警 + 百炼助手</h2>
+        <p>输入城市获取实时天气、模拟预警，并调用 qwen3.6-plus 获取建议。</p>
+        <span class="cta">进入页面 →</span>
+      </RouterLink>
     </nav>
   </div>
 </template>
@@ -233,6 +240,11 @@ import { RouterLink } from 'vue-router'
   animation-delay: 0.36s;
 }
 
+.card:nth-child(4) {
+  grid-column: 1 / span 4;
+  animation-delay: 0.48s;
+}
+
 .card:hover {
   transform: translateY(-6px);
   border-color: var(--line-strong);
@@ -335,6 +347,7 @@ import { RouterLink } from 'vue-router'
 
   .card:nth-child(1),
   .card:nth-child(2),
+  .card:nth-child(4),
   .card-main {
     grid-column: span 3;
   }
@@ -364,6 +377,7 @@ import { RouterLink } from 'vue-router'
 
   .card:nth-child(1),
   .card:nth-child(2),
+  .card:nth-child(4),
   .card-main {
     grid-column: auto;
     min-height: 200px;

@@ -19,6 +19,16 @@ export default createRouter({
       path: '/monitor',
       name: 'monitor',
       component: () => import('../Index.vue')
+    },
+    {
+      path: '/weather-ai',
+      name: 'weather-ai',
+      component: () => import('../views/WeatherAiView.vue')
+    },
+    {
+      path: '/china-weather',
+      name: 'china-weather',
+      component: () => import('../views/ChinaMapWeatherView.vue')
     }
   ]
 })
